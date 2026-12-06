@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+expect() {
+  want=$1
+  shift
+  python3 -B -m raydium_tick_array_check "$@" >/dev/null 2>&1
+  code=$?
+  [ "$code" -eq "$want" ] || { echo "expected exit $want for: $*, got $code"; fail=1; }
+}
+expect 0 samples/clean.json
+expect 0 samples/price_other_top.json
+expect 1 samples/tick_off_grid.json
+expect 1 samples/lower_above_upper.json
+expect 1 samples/price_at_top.json
+expect 1 samples/start_off_grid.json
+expect 1 samples/tick_outside_array.json
+expect 1 samples/array_missing.json
+expect 2 samples/not_json.txt
+expect 2 samples/missing_key.json
+expect 2 samples/missing.json
+expect 2 --bogus
+expect 2
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fail=1; fi
+exit $fail
