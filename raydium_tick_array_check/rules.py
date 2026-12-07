@@ -1,0 +1,10 @@
+MAX_BYTES = 1000000
+MAX_DIGITS = 100
+USAGE = "error: expected one argument: SNAPSHOT_JSON_FILE or -"
+MIN_TICK = -443636
+MAX_TICK = 443636
+MIN_SQRT_PRICE_X64 = 4295048016
+MAX_SQRT_PRICE_X64 = 79226673521066979257578248091
+TICK_ARRAY_SIZE = 60
+MAX_TICK_SPACING = 65535
+CHECK_IDS = ("tick-bounds", "price-bounds", "array-start", "array-coverage", "array-missing")

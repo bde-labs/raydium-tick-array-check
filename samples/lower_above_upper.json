@@ -1,0 +1,1 @@
+{"pool": {"tick_spacing": 10, "tick_current": 0, "sqrt_price_x64": "18446744073709551616"}, "positions": [{"id": "p1", "tick_lower": -100, "tick_upper": 100}, {"id": "p2", "tick_lower": 200, "tick_upper": 100}], "tick_arrays": [{"start_tick_index": -600, "initialized_ticks": [-100]}, {"start_tick_index": 0, "initialized_ticks": [100, 590]}]}
